@@ -79,12 +79,16 @@ public class Main {
 	Employee e= new Employee(14,"riya","female",100000);
 	// here we do upcasting
 	EmployeeDao edao= new EmployeeDaoimpl();
-	edao.saveEmployee(e);
-	edao.updateEmployee(e);
-	System.out.println("congrats........");
-	
-	
+//	edao.saveEmployee(e);
+//	edao.updateEmployee(e);
 
+	
+// lec 3 calling printallemployee
+	
+	edao.printAllEmployee();
+	System.out.println(edao.getEmployeeById(8));
+	
+	System.out.println("congrats........");
 	
 	}
 

@@ -4,6 +4,7 @@ import com.learning.entity.Employee;
 
 import java.sql.Connection;
 import java.sql.DriverManager;
+import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.util.List;
 import java.sql.Statement;
@@ -100,15 +101,32 @@ public class EmployeeDaoimpl implements EmployeeDao {
 	}
 
 	@Override
-	public Employee getEmployeeById(int id) {
-		// TODO Auto-generated method stub
-		return null;
+	public Employee getEmployeeById(int id)throws SQLException {
+		Statement statement=connection.createStatement();
+		ResultSet resultset= statement.executeQuery("SELECT * FROM EMPLOYEE WHERE ID=" +id);
+		System.out.println("SELECT * FROM EMPLOYEE WHERE ID ="+id);
+		Employee e= new Employee();
+		resultset.next() ;
+			e.setId(resultset.getInt(1));
+			e.setName(resultset.getString(2));
+			e.setGender(resultset.getString(3));
+			e.setSalary(resultset.getInt(4));
+		
+		return e;
 	}
 
 	@Override
-	public void printAllEmployeeById() {
+	public void printAllEmployee() throws SQLException{
 		// TODO Auto-generated method stub
+		Statement statement=connection.createStatement();
+		ResultSet resultset= statement.executeQuery("SELECT * FROM EMPLOYEE");
+		System.out.println("SELECT * FROM EMPLOYEE");
 		
+		while(resultset.next()) {
+			// ya dala col wise enter hoga therefore jis col ma ha uska no dalega with getter
+			System.out.println("Id ="+ resultset.getInt(1)+"\t Name="+resultset.getString(2)+"\t Gender="
+			+resultset.getString(3)+"\t Salary=" +resultset.getInt(4));
+		}
 	}
 
 	@Override

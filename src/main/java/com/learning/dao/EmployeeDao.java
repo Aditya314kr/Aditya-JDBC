@@ -16,8 +16,8 @@ public interface EmployeeDao {
 	
 	public void deleteEmployeeById ( int id);// ya employee delete kar deta ha 
 	
-	public Employee getEmployeeById (int id );// ya return kar dege based on id
+	public Employee  getEmployeeById (int id ) throws SQLException ;// ya return kar dege based on id
 	
-	public void printAllEmployeeById (); // print all employee
+	public void printAllEmployee ()throws SQLException; // print all employee
 	public List<Employee> getAllEmployee();// sare employee ko return karega
 }
